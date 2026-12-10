@@ -29,6 +29,20 @@
     update();
   }
 
+  // gentle parallax on photo headers
+  var heroImg = document.querySelector('.photohero-img img');
+  if (heroImg && !reduce) {
+    var ph = false;
+    addEventListener('scroll', function () {
+      if (ph) return; ph = true;
+      requestAnimationFrame(function () {
+        if (scrollY < innerHeight) heroImg.style.setProperty('--py', (scrollY * 0.3) + 'px');
+        ph = false;
+      });
+    }, { passive: true });
+    heroImg.addEventListener('animationend', function () { heroImg.style.animation = 'none'; });
+  }
+
   document.querySelectorAll('.more').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var body = btn.previousElementSibling;
